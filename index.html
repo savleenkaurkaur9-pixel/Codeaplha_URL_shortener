@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="container">
+    <header>
+        <p class="eyebrow">CODEALPHA BACKEND PROJECT</p>
+        <h1>URL Shortener</h1>
+        <p class="subtitle">Turn long links into short, easy-to-share URLs.</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('home') }}" class="url-form">
+        <label for="url">Your long URL</label>
+        <input type="url" id="url" name="url"
+               placeholder="https://example.com/your-long-link"
+               value="{{ original_url }}" required>
+        <button type="submit">Shorten URL</button>
+    </form>
+
+    {% if short_url %}
+    <section class="result">
+        <h2>Your short link is ready</h2>
+        <div class="copy-row">
+            <input id="short-link" type="text" value="{{ short_url }}" readonly>
+            <button type="button" class="secondary" onclick="copyShortLink()">Copy</button>
+        </div>
+        <p id="copy-status" class="copy-status" aria-live="polite"></p>
+        <a class="open-link" href="{{ short_url }}" target="_blank" rel="noopener">Open short link</a>
+    </section>
+    {% endif %}
+
+    <a class="history-link" href="{{ url_for('history') }}">View URL history →</a>
+</main>
+<script>
+async function copyShortLink() {
+    const field = document.getElementById("short-link");
+    const status = document.getElementById("copy-status");
+    try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = "Copied to clipboard!";
+    } catch (error) {
+        field.select();
+        document.execCommand("copy");
+        status.textContent = "Copied to clipboard!";
+    }
+}
+</script>
+</body>
+</html>

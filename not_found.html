@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Short URL Not Found</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="container">
+    <h1>Short URL not found</h1>
+    <p class="subtitle">This link does not exist or may have been deleted.</p>
+    <a class="history-link" href="{{ url_for('home') }}">Go to homepage</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="container wide">
+    <header>
+        <p class="eyebrow">YOUR LINKS</p>
+        <h1>URL History</h1>
+        <p class="subtitle">All links saved in your local SQLite database.</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if urls %}
+        <div class="history-list">
+        {% for item in urls %}
+            <article class="history-item">
+                <p class="field-label">Original URL</p>
+                <p class="url-text">{{ item["original_url"] }}</p>
+                <p class="field-label">Short URL</p>
+                <p><a href="{{ request.host_url }}{{ item['short_code'] }}">
+                    {{ request.host_url }}{{ item["short_code"] }}
+                </a></p>
+                <form action="{{ url_for('delete_url', short_code=item['short_code']) }}"
+                      method="POST"
+                      onsubmit="return confirm('Delete this shortened URL?');">
+                    <button type="submit" class="danger">Delete URL</button>
+                </form>
+            </article>
+        {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>No shortened URLs yet</h2>
+            <p>Create your first short link from the homepage.</p>
+        </div>
+    {% endif %}
+
+    <a class="history-link" href="{{ url_for('home') }}">← Back to home</a>
+</main>
+</body>
+</html>
